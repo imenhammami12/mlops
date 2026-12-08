@@ -1,0 +1,18 @@
+services:
+  model:
+    build: .
+    image: imen6922001/imen_4_das_mlops:latest
+    container_name: churn-model
+    ports:
+      - "8001:8000"   # optionnel : pour tester le modèle directement
+
+  api:
+    build: ./gateway
+    image: imen6922001/imen_4_das_mlops_api:latest
+    container_name: churn-api
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_URL: http://model:8000
+    depends_on:
+      - model

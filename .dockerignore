@@ -1,0 +1,16 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+.git/
+.gitignore
+.vscode/
+.pytest_cache/
+tests/
+mlruns/
+*.csv
+*.log
+requirements.txt
+pipeline_prefect.py
+main.py
+check_model.py
